@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuvaraj Balasubramani — Developer & Athlete</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #060B18;
+      --surface:   #0D1526;
+      --border:    #1A2540;
+      --blue:      #4F8EF7;
+      --blue-dim:  #1E3A6E;
+      --coral:     #F97316;
+      --coral-dim: #5C2A0A;
+      --white:     #F0F4FF;
+      --muted:     #7B8DB0;
+      --mono:      'Space Grotesk', sans-serif;
+      --body:      'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6vw;
+      background: rgba(6,11,24,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono); font-weight: 700; font-size: 1.1rem;
+      color: var(--blue); letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 0.82rem; font-weight: 500;
+      text-decoration: none; color: var(--muted);
+      letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 6vw;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse, rgba(79,142,247,0.10) 0%, transparent 70%);
+      z-index: 0; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 36px; height: 1px; background: var(--blue);
+    }
+    h1 {
+      font-family: var(--mono); font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
+      color: var(--white); margin-bottom: 0.3rem;
+    }
+    .hero-role {
+      font-family: var(--mono); font-size: clamp(1.1rem, 3vw, 1.8rem);
+      font-weight: 300; color: var(--muted); margin-bottom: 1.8rem;
+    }
+    .hero-role .accent { color: var(--coral); font-weight: 500; }
+    .hero-desc {
+      font-size: 1rem; color: var(--muted); max-width: 520px;
+      line-height: 1.75; margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: var(--mono); font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.75rem 1.8rem; border-radius: 6px;
+      background: var(--blue); color: var(--bg);
+      text-decoration: none; border: none; cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-outline {
+      font-family: var(--mono); font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.75rem 1.8rem; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--muted);
+      text-decoration: none; cursor: pointer; background: transparent;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 6vw; }
+    .section-label {
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--mono); font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700; letter-spacing: -0.02em; color: var(--white);
+      margin-bottom: 3rem;
+    }
+    .divider {
+      border: none; border-top: 1px solid var(--border); margin: 0;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-text p span { color: var(--white); font-weight: 500; }
+    .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.4rem 1.6rem; display: flex; gap: 1rem; align-items: center;
+    }
+    .stat-icon {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: var(--blue-dim); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .stat-icon.coral { background: var(--coral-dim); }
+    .stat-value {
+      font-family: var(--mono); font-size: 1.4rem; font-weight: 700; color: var(--white);
+    }
+    .stat-desc { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--blue-dim); transform: translateY(-2px); }
+    .skill-category {
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue);
+      margin-bottom: 0.8rem;
+    }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+      padding: 0.3rem 0.7rem; border-radius: 4px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 2rem; display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .project-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .project-num {
+      font-family: var(--mono); font-size: 0.65rem; font-weight: 700;
+      color: var(--blue-dim); letter-spacing: 0.15em;
+    }
+    .project-title {
+      font-family: var(--mono); font-size: 1.1rem; font-weight: 700; color: var(--white);
+    }
+    .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .project-tag {
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+      padding: 0.25rem 0.6rem; border-radius: 3px;
+      background: var(--blue-dim); color: var(--blue);
+    }
+    .project-tag.coral { background: var(--coral-dim); color: var(--coral); }
+
+    /* ── ATHLETICS ── */
+    #athletics { background: var(--bg); }
+    .athletics-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+    .athletics-desc { color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .medals { display: flex; flex-direction: column; gap: 1rem; }
+    .medal-card {
+      display: flex; align-items: center; gap: 1.2rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.5rem;
+    }
+    .medal-icon { font-size: 2rem; }
+    .medal-event { font-family: var(--mono); font-weight: 600; color: var(--white); font-size: 0.92rem; }
+    .medal-detail { font-size: 0.78rem; color: var(--muted); }
+    .leadership-box {
+      background: linear-gradient(135deg, var(--coral-dim), #3A1505);
+      border: 1px solid var(--coral-dim); border-radius: 12px; padding: 2rem;
+    }
+    .leadership-box h3 {
+      font-family: var(--mono); font-weight: 700; color: var(--coral);
+      margin-bottom: 0.6rem; font-size: 1rem;
+    }
+    .leadership-box p { font-size: 0.86rem; color: #D4916A; line-height: 1.7; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--surface); }
+    .edu-timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+    .edu-card {
+      display: grid; grid-template-columns: 120px 1fr;
+      gap: 1.5rem; align-items: start;
+      border-left: 2px solid var(--border);
+      padding-left: 2rem; position: relative;
+    }
+    .edu-card::before {
+      content: ''; position: absolute; left: -5px; top: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--blue); border: 2px solid var(--bg);
+    }
+    .edu-year { font-family: var(--mono); font-size: 0.78rem; color: var(--blue); font-weight: 600; }
+    .edu-institution { font-family: var(--mono); font-weight: 700; color: var(--white); font-size: 0.95rem; }
+    .edu-degree { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+    .edu-score { font-family: var(--mono); font-size: 0.78rem; color: var(--coral); margin-top: 0.4rem; font-weight: 600; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg); text-align: center; }
+    .contact-inner { max-width: 540px; margin: 0 auto; }
+    .contact-headline {
+      font-family: var(--mono); font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700; letter-spacing: -0.02em; color: var(--white); margin-bottom: 1rem;
+    }
+    .contact-sub { color: var(--muted); margin-bottom: 2.5rem; line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+    .contact-link {
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.7rem 1.4rem; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--muted);
+      text-decoration: none; transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .contact-link:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.8rem 6vw; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
+    }
+    .footer-right { color: var(--blue-dim); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      .about-grid, .athletics-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .edu-card { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">YB.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#athletics">Athletics</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Based in Karur, Tamil Nadu</p>
+    <h1>Yuvaraj<br/>Balasubramani</h1>
+    <p class="hero-role">Software Developer <span class="accent">+</span> Athlete</p>
+    <p class="hero-desc">
+      Final-year B.Tech IT at Kongu Engineering College. I build full-stack applications,
+      explore AI-powered tools, and sprint on the athletics track.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a <span>final-year B.Tech Information Technology</span> student at
+        <span>Kongu Engineering College, Perundurai</span>, passionate about
+        building software that solves real problems.
+      </p>
+      <p>
+        My technical focus spans <span>Java, Full Stack Development (MERN)</span>,
+        <span>Database Management Systems</span>, and <span>DevOps</span>.
+        I enjoy going deep on how systems work — from API design all the way to
+        CI/CD pipelines and containerisation.
+      </p>
+      <p>
+        Outside of code, I'm a competitive sprinter who has represented my college at
+        district and state-level athletics meets. Sport has taught me discipline,
+        consistency, and how to perform under pressure — skills I carry into every
+        project I build.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div>
+          <div class="stat-value">7.30</div>
+          <div class="stat-desc">Current CGPA — B.Tech IT</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏫</div>
+        <div>
+          <div class="stat-value">88%</div>
+          <div class="stat-desc">HSC Score — BHSS</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon coral">🥇</div>
+        <div>
+          <div class="stat-value">2 Medals</div>
+          <div class="stat-desc">District & CM Trophy Athletics</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon coral">🏃</div>
+        <div>
+          <div class="stat-value">Captain</div>
+          <div class="stat-desc">College Athletics Team Leader</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">Technical Toolkit</p>
+    <h2 class="section-title">Skills</h2>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <p class="skill-category">Languages</p>
+      <div class="skill-list">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-category">Frontend</p>
+      <div class="skill-list">
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">Responsive Design</span>
+        <span class="skill-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-category">Backend</p>
+      <div class="skill-list">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express.js</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Authentication</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-category">DevOps & Tools</p>
+      <div class="skill-list">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">GitHub Actions</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Postman</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-category">Database</p>
+      <div class="skill-list">
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">DBMS Concepts</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <p class="skill-category">AI / NLP</p>
+      <div class="skill-list">
+        <span class="skill-tag">NLP Techniques</span>
+        <span class="skill-tag">ATS Scoring</span>
+        <span class="skill-tag">Text Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">What I've Built</p>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <p class="project-num">PROJECT / 01</p>
+      <h3 class="project-title">E-Commerce Platform</h3>
+      <p class="project-desc">
+        Full-stack e-commerce web application built with the MERN stack.
+        Features include user authentication, product catalog, cart management,
+        REST API design, and MongoDB database integration. Gained hands-on
+        experience in end-to-end application development.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">React</span>
+        <span class="project-tag">Node.js</span>
+        <span class="project-tag">Express.js</span>
+        <span class="project-tag">MongoDB</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">JWT Auth</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <p class="project-num">PROJECT / 02</p>
+      <h3 class="project-title">AI Resume Analyzer</h3>
+      <p class="project-desc">
+        Intelligent resume evaluation tool that calculates ATS (Applicant Tracking
+        System) scores using NLP techniques. The app analyzes resume content,
+        extracts key information, and provides actionable feedback — helping
+        job seekers improve their resume visibility.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag coral">React</span>
+        <span class="project-tag coral">NLP</span>
+        <span class="project-tag coral">ATS Scoring</span>
+        <span class="project-tag coral">AI</span>
+        <span class="project-tag coral">Text Mining</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <p class="project-num">PROJECT / 03</p>
+      <h3 class="project-title">Claude × GitHub MCP</h3>
+      <p class="project-desc">
+        Automated GitHub workflows using Anthropic's Model Context Protocol — pushing
+        code, creating commits, opening pull requests, and deploying live apps via
+        natural language prompts in Claude Desktop. Built to explore AI-driven
+        developer tooling.
+      </p>
+      <div class="project-tags">
+        <span class="project-tag">Claude AI</span>
+        <span class="project-tag">MCP</span>
+        <span class="project-tag">GitHub API</span>
+        <span class="project-tag">GitHub Actions</span>
+        <span class="project-tag">Node.js</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ATHLETICS -->
+<section id="athletics">
+  <div class="reveal">
+    <p class="section-label">Beyond the Screen</p>
+    <h2 class="section-title">Athletics</h2>
+  </div>
+  <div class="athletics-layout reveal">
+    <div>
+      <p class="athletics-desc">
+        Sport has been as formative as any course I've taken. Competing at district and
+        state level requires the same mindset as engineering — breaking a problem into
+        smaller goals, training consistently, and executing under pressure.
+      </p>
+      <p class="athletics-desc">
+        The qualities I've built on the track — <strong style="color:var(--white)">discipline, focus,
+        resilience, and teamwork</strong> — transfer directly into how I approach
+        software development: shipping consistently, learning from failures fast, and
+        lifting the people around me.
+      </p>
+      <div class="medals">
+        <div class="medal-card">
+          <span class="medal-icon">🥇</span>
+          <div>
+            <div class="medal-event">Junior District Athletics Meet</div>
+            <div class="medal-detail">Medal — 2nd Year College</div>
+          </div>
+        </div>
+        <div class="medal-card">
+          <span class="medal-icon">🥈</span>
+          <div>
+            <div class="medal-event">CM Trophy Athletics Meet</div>
+            <div class="medal-detail">Medal — 3rd Year College</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="leadership-box">
+      <h3>🏅 Team Captain</h3>
+      <p>
+        Leading the college athletics team for the past year has sharpened my ability
+        to motivate others, manage responsibilities, and make decisions under pressure.
+        A team that trains together is a team that delivers together — in sport and in
+        software alike.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-timeline reveal">
+    <div class="edu-card">
+      <div class="edu-year">2022 – 2026</div>
+      <div>
+        <div class="edu-institution">Kongu Engineering College</div>
+        <div class="edu-degree">B.Tech — Information Technology · Perundurai</div>
+        <div class="edu-score">CGPA: 7.30</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">HSC · 2022</div>
+      <div>
+        <div class="edu-institution">BHSS</div>
+        <div class="edu-degree">Higher Secondary Certificate — 12th Grade</div>
+        <div class="edu-score">Score: 88%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="contact-headline">Let's build something together.</h2>
+    <p class="contact-sub">
+      I'm actively looking for Software Developer roles where I can contribute,
+      learn from experienced engineers, and grow alongside the organisation.
+      Reach out — I'd love to connect.
+    </p>
+    <div class="contact-links">
+      <a href="https://github.com/yuvarajBalasubramani" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:yuvarajbalasubramani@email.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Email
+      </a>
+      <a href="https://www.linkedin.com/in/yuvarajbalasubramani" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Yuvaraj Balasubramani</span>
+  <span class="footer-right">Built with Claude AI · Deployed via GitHub Pages</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
